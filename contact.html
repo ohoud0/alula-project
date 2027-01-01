@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>تواصل معنا | العُلا</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+
+<body>
+
+<header class="site-header">
+
+    <a class="logo" href="index.html">
+        <span>العُلا</span>
+        <small>ALULA</small>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle"
+        aria-label="فتح القائمة" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+</header>
+
+<div class="menu-overlay" id="menuOverlay"></div>
+
+<nav class="side-menu" id="sideMenu" aria-label="القائمة الرئيسية">
+
+    <button class="close-menu" id="closeMenu">&times;</button>
+
+    <div class="menu-logo">
+        <h2>العُلا</h2>
+        <span>ALULA</span>
+    </div>
+
+    <div class="menu-links">
+        <a href="index.html" data-page="index.html">الرئيسية</a>
+        <a href="about.html" data-page="about.html">عن العُلا</a>
+        <a href="places.html" data-page="places.html">الأماكن السياحية</a>
+        <a href="tips.html" data-page="tips.html">نصائح للزوار</a>
+        <a href="contact.html" data-page="contact.html">تواصل معنا</a>
+    </div>
+
+    <div class="menu-footer">
+        اكتشف حكاية أرض لا تُنسى
+    </div>
+
+</nav>
+
+<main class="contact-page">
+
+    <section class="page-hero">
+
+        <span>يسعدنا تواصلك</span>
+
+        <h1>تواصل معنا</h1>
+
+        <p>
+            أرسل استفسارك أو اقتراحك من خلال النموذج التالي.
+        </p>
+
+    </section>
+
+    <section class="contact-container">
+
+        <div class="contact-info">
+
+            <h2>نحن هنا لمساعدتك</h2>
+
+            <p>
+                يمكنك استخدام النموذج لإرسال رسالة
+                حول محتوى الدليل السياحي أو اقتراحاتك
+                لتطوير الموقع.
+            </p>
+
+            <div class="contact-card">
+
+                <h3>الموقع الرسمي</h3>
+
+                <p>
+                    <a href="https://www.experiencealula.com/"
+                        target="_blank" rel="noopener noreferrer">
+                        Experience AlUla
+                    </a>
+                </p>
+
+            </div>
+
+            <div class="contact-card">
+
+                <h3>عن هذا الموقع</h3>
+
+                <p>
+                    مشروع تعليمي يهدف إلى تقديم دليل
+                    مبسط للتعريف بالعُلا وأبرز وجهاتها.
+                </p>
+
+            </div>
+
+        </div>
+
+        <section class="contact-form-section">
+
+            <h2>أرسل رسالة</h2>
+
+            <form id="contactForm" novalidate>
+
+                <label for="name">الاسم</label>
+
+                <input type="text" id="name"
+                    name="name" autocomplete="name">
+
+                <span class="error" id="nameError"></span>
+
+                <label for="email">البريد الإلكتروني</label>
+
+                <input type="email" id="email"
+                    name="email" autocomplete="email">
+
+                <span class="error" id="emailError"></span>
+
+                <label for="message">الرسالة</label>
+
+                <textarea id="message"
+                    name="message" rows="5"></textarea>
+
+                <span class="error" id="messageError"></span>
+
+                <button type="submit">
+                    إرسال الرسالة
+                </button>
+
+                <p id="formMessage"
+                    role="status" aria-live="polite">
+                </p>
+
+            </form>
+
+        </section>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+
+    <div class="footer-logo">
+
+        <h2>العُلا</h2>
+
+        <span>ALULA</span>
+
+        <p>
+            دليلك لاكتشاف جمال العُلا
+            وتاريخها وتجاربها السياحية.
+        </p>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>جميع الحقوق محفوظة © 2027</p>
+    </div>
+
+</footer>
+
+</body>
+</html>

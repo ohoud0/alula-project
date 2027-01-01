@@ -1,0 +1,882 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap');
+
+:root {
+    --cream: #F5F0E6;
+    --sand: #D8C3A5;
+    --brown: #80634A;
+    --gold: #B8955C;
+    --dark: #382D25;
+    --white: #fff;
+    --text: #756B60;
+    --border: #E5D9C8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    line-height: 1.8;
+}
+
+body.menu-open {
+    overflow: hidden;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    text-decoration: none;
+}
+
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+.site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 7%;
+    background: var(--cream);
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    z-index: 100;
+}
+
+.logo {
+    display: flex;
+    flex-direction: column;
+    color: var(--dark);
+    line-height: 1.2;
+}
+
+.logo span,
+.menu-logo h2,
+.footer-logo h2 {
+    font-family: 'Amiri', serif;
+    font-size: 34px;
+    font-weight: 700;
+}
+
+.logo small {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    direction: ltr;
+}
+
+.menu-toggle {
+    width: 45px;
+    height: 42px;
+    background: var(--dark);
+    border: 0;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+}
+
+.menu-toggle span {
+    width: 23px;
+    height: 2px;
+    background: white;
+}
+
+.menu-overlay {
+    position: fixed;
+    inset: 0;
+    background: #0008;
+    z-index: 998;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: .3s;
+}
+
+.menu-overlay.show {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.side-menu {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 320px;
+    max-width: 85%;
+    height: 100vh;
+    height: 100dvh;
+    background: var(--cream);
+    z-index: 999;
+    padding: 45px 30px;
+    transform: translateX(110%);
+    visibility: hidden;
+    pointer-events: none;
+    transition: .35s;
+    display: flex;
+    flex-direction: column;
+    box-shadow: -5px 0 25px #0002;
+}
+
+.side-menu.open {
+    transform: translateX(0);
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.close-menu {
+    position: absolute;
+    top: 12px;
+    left: 20px;
+    background: none;
+    border: 0;
+    font-size: 35px;
+    color: var(--dark);
+    cursor: pointer;
+}
+
+.menu-logo {
+    text-align: center;
+    padding: 20px 0 30px;
+    border-bottom: 1px solid var(--sand);
+}
+
+.menu-logo h2 {
+    font-size: 38px;
+}
+
+.menu-logo span,
+.footer-logo span {
+    color: var(--gold);
+    letter-spacing: 4px;
+    font-size: 12px;
+    direction: ltr;
+}
+
+.menu-links {
+    display: flex;
+    flex-direction: column;
+    margin-top: 25px;
+    gap: 8px;
+}
+
+.menu-links a {
+    color: var(--dark);
+    padding: 12px 15px;
+    border-right: 3px solid transparent;
+    transition: .2s;
+}
+
+.menu-links a:hover,
+.menu-links a.active {
+    background: #EAE2D5;
+    border-right-color: var(--gold);
+    color: var(--brown);
+}
+
+.menu-footer {
+    margin-top: auto;
+    text-align: center;
+    color: var(--brown);
+    font-size: 12px;
+    padding-top: 20px;
+    border-top: 1px solid var(--sand);
+}
+
+.hero {
+    min-height: 600px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 75px 10%;
+    background:
+        linear-gradient(#382d258c, #382d25bf),
+        url('../media/images/alula-landscape.jpg') center/cover;
+    color: white;
+}
+
+.hero-content {
+    max-width: 700px;
+}
+
+.subtitle,
+.hero-content > span,
+.page-hero > span {
+    color: var(--sand);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.hero h1 {
+    font-family: 'Amiri', serif;
+    font-size: 64px;
+    line-height: 1.45;
+    margin: 18px 0;
+    color: white;
+}
+
+.hero h1 span {
+    color: var(--sand);
+}
+
+.hero-content p {
+    max-width: 600px;
+    color: var(--cream);
+    line-height: 2.3;
+    margin-bottom: 28px;
+}
+
+.main-button {
+    display: inline-block;
+    background: var(--gold);
+    color: white;
+    padding: 12px 28px;
+    font-weight: 700;
+    transition: .25s;
+}
+
+.main-button:hover {
+    background: white;
+    color: var(--dark);
+    transform: translateY(-2px);
+}
+
+.hero-bottom {
+    position: absolute;
+    bottom: 25px;
+    left: 8%;
+    right: 8%;
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid #ffffff66;
+    padding-top: 12px;
+    font-size: 12px;
+}
+
+.hero-bottom span:last-child {
+    direction: ltr;
+    letter-spacing: 2px;
+}
+
+.page-hero {
+    padding: 85px 20px;
+    text-align: center;
+    color: white;
+    background:
+        linear-gradient(#382d259c, #382d25c9),
+        url('../media/images/alula-landscape.jpg') center/cover;
+}
+
+.page-hero h1 {
+    font: bold 52px 'Amiri', serif;
+    margin: 10px 0;
+}
+
+.page-hero p {
+    color: var(--cream);
+    max-width: 700px;
+    margin: auto;
+}
+
+.section-title {
+    text-align: center;
+    max-width: 760px;
+    margin: 0 auto 42px;
+}
+
+.section-title > span {
+    color: var(--gold);
+    font-weight: 700;
+}
+
+.section-title h2 {
+    font: bold 39px 'Amiri', serif;
+    margin: 8px 0;
+}
+
+.section-title p {
+    color: var(--text);
+    font-size: 14px;
+}
+
+.about-section {
+    padding: 85px 8%;
+    background: var(--cream);
+}
+
+.about-content {
+    max-width: 1150px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 45px;
+}
+
+.about-image {
+    height: 360px;
+    overflow: hidden;
+}
+
+.about-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .4s;
+}
+
+.about-image:hover img {
+    transform: scale(1.04);
+}
+
+.about-text h2 {
+    font: bold 34px 'Amiri', serif;
+    margin-bottom: 15px;
+}
+
+.about-text h2 span {
+    color: var(--gold);
+}
+
+.about-text p,
+.about-text li {
+    color: var(--text);
+    font-size: 14px;
+    line-height: 2.4;
+}
+
+.about-text ul,
+.about-text ol {
+    padding-right: 24px;
+}
+
+.about-text li {
+    padding: 4px 0;
+}
+
+.about-text a {
+    display: inline-block;
+    color: var(--gold);
+    font-weight: 700;
+    margin-top: 16px;
+}
+
+.destinations {
+    padding: 85px 8%;
+    background: #EAE2D5;
+}
+
+.destination-container {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.destination-card,
+.place-card {
+    background: white;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    transition: .25s;
+}
+
+.destination-card:hover,
+.place-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px #382d251a;
+}
+
+.destination-card img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 22px;
+}
+
+.card-content span {
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.card-content h3,
+.place-card h3 {
+    font: bold 25px 'Amiri', serif;
+    color: var(--dark);
+    margin: 7px 0;
+}
+
+.card-content p,
+.place-card p {
+    font-size: 13px;
+    color: var(--text);
+    line-height: 2.2;
+}
+
+.experience {
+    padding: 85px 8%;
+    text-align: center;
+    background:
+        linear-gradient(#382d25c9, #382d25d9),
+        url('../media/images/alula-landscape.jpg') center/cover;
+    color: white;
+}
+
+.experience-content {
+    max-width: 760px;
+    margin: auto;
+}
+
+.experience-content > span {
+    color: var(--sand);
+    font-weight: 700;
+}
+
+.experience-content h2 {
+    font: bold 45px 'Amiri', serif;
+    margin: 12px 0;
+}
+
+.experience-content p {
+    color: var(--cream);
+    margin-bottom: 24px;
+}
+
+.footer {
+    background: var(--dark);
+    color: white;
+    text-align: center;
+    padding: 45px 8% 18px;
+}
+
+.footer-logo h2 {
+    font-size: 40px;
+}
+
+.footer-logo p {
+    color: var(--sand);
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+.footer-bottom {
+    border-top: 1px solid #ffffff33;
+    margin-top: 28px;
+    padding-top: 15px;
+    color: var(--sand);
+    font-size: 12px;
+}
+
+.places-container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 60px 25px;
+}
+
+.places-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.place-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.place-card h3,
+.place-card p {
+    padding-right: 18px;
+    padding-left: 18px;
+}
+
+.place-card p {
+    padding-bottom: 20px;
+}
+
+.places-list,
+.places-table,
+.places-map {
+    margin-top: 55px;
+    padding: 30px;
+    background: white;
+}
+
+.places-list h2,
+.places-table h2,
+.places-map h2 {
+    font: bold 32px 'Amiri', serif;
+    margin-bottom: 15px;
+}
+
+.places-list ul {
+    padding-right: 25px;
+}
+
+.places-list li {
+    padding: 6px 0;
+    color: var(--text);
+}
+
+.places-table {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    margin-top: 15px;
+}
+
+th {
+    background: var(--dark);
+    color: white;
+    padding: 14px;
+}
+
+td {
+    padding: 13px;
+    border: 1px solid var(--border);
+    text-align: center;
+    color: var(--text);
+}
+
+tr:hover td {
+    background: var(--cream);
+}
+
+.places-map iframe {
+    width: 100%;
+    height: 350px;
+    border: 0;
+    margin-top: 15px;
+}
+
+.tips-list {
+    max-width: 850px;
+    margin: auto;
+    background: white;
+    padding: 30px 45px;
+}
+
+.tips-list ol {
+    padding-right: 25px;
+}
+
+.tips-list li {
+    padding: 8px;
+    color: var(--text);
+}
+
+.video-box {
+    max-width: 850px;
+    margin: auto;
+}
+
+.video-box video {
+    width: 100%;
+    max-height: 480px;
+    background: #211a16;
+    border: 5px solid white;
+}
+
+.contact-page {
+    background: var(--cream);
+}
+
+.contact-container {
+    max-width: 1150px;
+    margin: 65px auto;
+    padding: 0 25px;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 40px;
+    align-items: start;
+}
+
+.contact-info h2,
+.contact-form-section h2 {
+    font: bold 32px 'Amiri', serif;
+    margin: 12px 0;
+}
+
+.contact-info > p {
+    color: var(--text);
+    font-size: 14px;
+}
+
+.contact-card {
+    background: white;
+    padding: 22px;
+    margin-top: 18px;
+    border: 1px solid var(--border);
+}
+
+.contact-card h3 {
+    color: var(--brown);
+    margin-bottom: 8px;
+}
+
+.contact-card p,
+.contact-card a {
+    font-size: 13px;
+    color: var(--text);
+}
+
+.contact-card a {
+    color: var(--gold);
+}
+
+.contact-form-section {
+    background: white;
+    padding: 32px;
+    border: 1px solid var(--border);
+}
+
+#contactForm {
+    display: flex;
+    flex-direction: column;
+    margin-top: 18px;
+}
+
+#contactForm label {
+    font-weight: 700;
+    margin: 12px 0 6px;
+}
+
+#contactForm input,
+#contactForm textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--sand);
+    background: #FBF9F5;
+    color: var(--dark);
+    outline: none;
+}
+
+#contactForm input:focus,
+#contactForm textarea:focus {
+    border-color: var(--gold);
+}
+
+#contactForm button {
+    background: var(--dark);
+    color: white;
+    padding: 13px;
+    border: 0;
+    margin-top: 20px;
+    cursor: pointer;
+}
+
+#contactForm button:hover {
+    background: var(--gold);
+}
+
+.error {
+    color: #B44A3A;
+    font-size: 12px;
+    min-height: 18px;
+}
+
+.input-error {
+    border-color: #B44A3A !important;
+    background: #FFF5F3 !important;
+}
+
+#formMessage {
+    text-align: center;
+    font-size: 14px;
+    font-weight: 700;
+    margin-top: 15px;
+}
+
+.welcome-popup {
+    position: fixed;
+    inset: 0;
+    background: #282019bf;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    transition: .3s;
+}
+
+.welcome-popup.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.welcome-box {
+    background: var(--cream);
+    padding: 40px 30px;
+    width: 100%;
+    max-width: 440px;
+    text-align: center;
+    border-top: 5px solid var(--gold);
+    transform: translateY(20px);
+    transition: .3s;
+}
+
+.welcome-popup.show .welcome-box {
+    transform: translateY(0);
+}
+
+.welcome-box h2 {
+    font: bold 36px 'Amiri', serif;
+    margin-bottom: 12px;
+}
+
+.welcome-box p {
+    color: var(--text);
+    margin-bottom: 20px;
+}
+
+.welcome-box button {
+    background: var(--dark);
+    color: white;
+    border: 0;
+    padding: 12px 28px;
+    cursor: pointer;
+}
+
+.welcome-message {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--dark);
+    color: white;
+    padding: 15px 22px;
+    border-right: 4px solid var(--gold);
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: .3s;
+}
+
+.welcome-message.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+@media (max-width: 900px) {
+
+    .destination-container,
+    .places-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-content {
+        gap: 25px;
+    }
+
+    .contact-container {
+        gap: 25px;
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .site-header {
+        padding: 14px 5%;
+    }
+
+    .hero {
+        min-height: 540px;
+        padding: 60px 7%;
+    }
+
+    .hero h1 {
+        font-size: 43px;
+    }
+
+    .hero-bottom {
+        font-size: 9px;
+        left: 5%;
+        right: 5%;
+    }
+
+    .about-section,
+    .destinations {
+        padding: 55px 6%;
+    }
+
+    .section-title h2 {
+        font-size: 30px;
+    }
+
+    .about-content,
+    .contact-container {
+        grid-template-columns: 1fr;
+    }
+
+    .about-image {
+        height: 260px;
+    }
+
+    .destination-container,
+    .places-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .experience-content h2 {
+        font-size: 34px;
+    }
+
+    .page-hero h1 {
+        font-size: 39px;
+    }
+
+    .places-container {
+        padding: 35px 14px;
+    }
+
+    .places-list,
+    .places-table,
+    .places-map {
+        padding: 18px;
+    }
+
+    .contact-form-section {
+        padding: 22px;
+    }
+
+    .welcome-message {
+        left: 12px;
+        right: 12px;
+        text-align: center;
+    }
+
+    .footer {
+        padding: 38px 6% 18px;
+    }
+
+}
